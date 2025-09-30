@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: podlevel-cronjob
+spec:
+  schedule: '* * * * *'
+  jobTemplate:
+   # metadata:
+    #  name: podlevel-time
+    spec:
+     # selector:
+      #  matchLabels:
+       #   app: cronjobcontainer
+      template:
+      #  metadata:
+       #   name: mynginxcontainercron
+        #  labels:
+         #   app: cronjobcontainer
+        spec:
+          containers:
+            - name: nginx-container-cronjob
+              image: nginx:1.29
+              ports:
+                - containerPort: 80
+          restartPolicy: OnFailure
+
